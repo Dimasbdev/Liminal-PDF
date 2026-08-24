@@ -15,12 +15,14 @@ if env_cors:
         if orig.strip() and orig.strip() != "*"
     ]
     ALLOWED_ORIGINS = parsed_origins if parsed_origins else [
+        "https://witty-cliff-0c6c41900.7.azurestaticapps.net",
         "http://localhost:5173",
         "http://localhost:3000",
         "http://localhost:8000"
     ]
 else:
     ALLOWED_ORIGINS = [
+        "https://witty-cliff-0c6c41900.7.azurestaticapps.net",
         "http://localhost:5173",
         "http://localhost:3000",
         "http://localhost:8000",

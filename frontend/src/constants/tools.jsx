@@ -10,17 +10,18 @@ import {
 const envApiUrl = import.meta.env.VITE_API_URL;
 
 export const API_BASE = (() => {
-  if (envApiUrl) {
+  if (envApiUrl && envApiUrl.trim()) {
+    let clean = envApiUrl.trim().replace(/\/+$/, '');
     // In production, enforce HTTPS if not pointing to localhost
     if (
       import.meta.env.PROD &&
-      !envApiUrl.startsWith('https://') &&
-      !envApiUrl.includes('localhost') &&
-      !envApiUrl.includes('127.0.0.1')
+      !clean.startsWith('https://') &&
+      !clean.includes('localhost') &&
+      !clean.includes('127.0.0.1')
     ) {
-      return envApiUrl.replace(/^http:\/\//i, 'https://');
+      clean = clean.replace(/^http:\/\//i, 'https://');
     }
-    return envApiUrl;
+    return clean;
   }
   return import.meta.env.PROD ? "" : "http://localhost:8000";
 })();
