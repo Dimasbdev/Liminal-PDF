@@ -1,4 +1,7 @@
-fastapi
-uvicorn
-python-multipart
-pdf2docx
+fastapi==0.141.1
+uvicorn==0.52.4
+python-multipart==0.0.32
+pdf2docx==0.5.13
+pillow==12.3.0
+pymupdf==1.28.2
+slowapi==0.1.10
