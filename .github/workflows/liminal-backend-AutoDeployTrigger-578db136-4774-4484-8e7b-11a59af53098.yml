@@ -34,8 +34,8 @@ jobs:
       - name: Build and push container image to registry
         uses: azure/container-apps-deploy-action@v2
         with:
-          appSourcePath: ${{ github.workspace }}backend
-          _dockerfilePathKey_: _dockerfilePath_
+          appSourcePath: ${{ github.workspace }}/backend
+          dockerfilePath: Dockerfile
           _targetLabelKey_: _targetLabel_
           registryUrl: acrliminal.azurecr.io
           registryUsername: ${{ secrets.LIMINALBACKEND_REGISTRY_USERNAME }}
