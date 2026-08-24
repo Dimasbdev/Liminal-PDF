@@ -9,13 +9,17 @@ dist/
 frontend/dist/
 dist-ssr/
 build/
+*.local
 
 # Python Cache & Virtual Environments
 __pycache__/
+backend/__pycache__/
+*/__pycache__/
 *.py[cod]
 *$py.class
 .venv/
 venv/
+backend/venv/
 env/
 ENV/
 *.egg-info/
@@ -29,11 +33,18 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
+*.pid
 
-# Environment & Local Configuration
+# Environment & Sensitive Secrets
 .env
-.env.local
-.env.*.local
+.env.*
+*.pem
+*.key
+*.crt
+*.pfx
+*.sqlite
+*.sqlite3
+*.db
 
 # OS & Editor Files
 .DS_Store
@@ -45,6 +56,7 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+*:Zone.Identifier
 
 # Temporary test files
 tes.html

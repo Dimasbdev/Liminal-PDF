@@ -1,0 +1,38 @@
+# Git
+.git
+.gitignore
+
+# Dependencies & Virtual Envs
+node_modules
+*/node_modules
+venv
+.venv
+*/venv
+*/.venv
+__pycache__
+*/__pycache__
+*.pyc
+*.pyo
+
+# Build artifacts
+dist
+*/dist
+dist-ssr
+build
+
+# Frontend code (backend container only needs backend)
+frontend/
+
+# Local & Secrets
+.env
+.env.*
+*.pem
+*.key
+*.db
+*.sqlite
+
+# Documentation & Logs
+*.md
+logs
+*.log
+tes.html

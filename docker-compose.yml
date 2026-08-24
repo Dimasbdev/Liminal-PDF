@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: liminal-pdf-backend
+    restart: unless-stopped
+    ports:
+      # Bind to localhost when using a reverse proxy (e.g. Nginx/Caddy)
+      - "127.0.0.1:8000:8000"
+    environment:
+      - CORS_ORIGINS=http://localhost:5173,http://localhost:3000
+    networks:
+      - liminal-internal-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+networks:
+  liminal-internal-net:
+    driver: bridge
