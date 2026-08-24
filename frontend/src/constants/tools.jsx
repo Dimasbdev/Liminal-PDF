@@ -8,6 +8,7 @@ import {
 } from '@tabler/icons-react';
 
 const envApiUrl = import.meta.env.VITE_API_URL;
+const PRODUCTION_BACKEND_URL = "https://liminal-backend.graysky-045a6d57.eastasia.azurecontainerapps.io";
 
 export const API_BASE = (() => {
   if (envApiUrl && envApiUrl.trim()) {
@@ -23,7 +24,7 @@ export const API_BASE = (() => {
     }
     return clean;
   }
-  return import.meta.env.PROD ? "" : "http://localhost:8000";
+  return import.meta.env.PROD ? PRODUCTION_BACKEND_URL : "http://localhost:8000";
 })();
 
 export const TOOLS = [
