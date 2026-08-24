@@ -1,0 +1,49 @@
+name: Trigger auto deployment for liminal-backend
+
+# When this action will be executed
+on:
+  # Automatically trigger it when detected changes in repo
+  push:
+    branches: 
+      [ main ]
+    paths:
+    - '**'
+    - '.github/workflows/liminal-backend-AutoDeployTrigger-578db136-4774-4484-8e7b-11a59af53098.yml'
+
+  # Allow manual trigger 
+  workflow_dispatch:      
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    permissions: 
+      id-token: write #This is required for requesting the OIDC JWT Token
+      contents: read #Required when GH token is used to authenticate with private repo
+
+    steps:
+      - name: Checkout to the branch
+        uses: actions/checkout@v2
+
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.LIMINALBACKEND_AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.LIMINALBACKEND_AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.LIMINALBACKEND_AZURE_SUBSCRIPTION_ID }}
+
+      - name: Build and push container image to registry
+        uses: azure/container-apps-deploy-action@v2
+        with:
+          appSourcePath: ${{ github.workspace }}backend
+          _dockerfilePathKey_: _dockerfilePath_
+          _targetLabelKey_: _targetLabel_
+          registryUrl: acrliminal.azurecr.io
+          registryUsername: ${{ secrets.LIMINALBACKEND_REGISTRY_USERNAME }}
+          registryPassword: ${{ secrets.LIMINALBACKEND_REGISTRY_PASSWORD }}
+          containerAppName: liminal-backend
+          resourceGroup: rg-liminal-pdf
+          imageToBuild: acrliminal.azurecr.io/liminal-backend:${{ github.sha }}
+          _buildArgumentsKey_: |
+            _buildArgumentsValues_
+
+
