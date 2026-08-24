@@ -40,7 +40,12 @@ async def word_to_pdf(request: Request, background_tasks: BackgroundTasks, file:
 
         background_tasks.add_task(cleanup_task_dir, task_dir)
         download_name = os.path.splitext(safe_name)[0] + ".pdf"
-        return FileResponse(path=output_path, filename=download_name, media_type="application/pdf")
+        return FileResponse(
+            path=output_path,
+            filename=download_name,
+            media_type="application/pdf",
+            headers={"Content-Disposition": f'attachment; filename="{download_name}"'}
+        )
 
     except subprocess.TimeoutExpired:
         background_tasks.add_task(cleanup_task_dir, task_dir)
@@ -78,7 +83,8 @@ async def pdf_to_word(request: Request, background_tasks: BackgroundTasks, file:
         return FileResponse(
             path=output_path,
             filename=download_name,
-            media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            headers={"Content-Disposition": f'attachment; filename="{download_name}"'}
         )
     except Exception as e:
         background_tasks.add_task(cleanup_task_dir, task_dir)
@@ -109,7 +115,12 @@ async def compress_pdf(request: Request, background_tasks: BackgroundTasks, file
         deep_compress_pdf(input_path, output_path, max_dimension=1400, quality=60)
         background_tasks.add_task(cleanup_task_dir, task_dir)
         download_name = os.path.splitext(safe_name)[0] + "_compressed.pdf"
-        return FileResponse(path=output_path, filename=download_name, media_type="application/pdf")
+        return FileResponse(
+            path=output_path,
+            filename=download_name,
+            media_type="application/pdf",
+            headers={"Content-Disposition": f'attachment; filename="{download_name}"'}
+        )
     except Exception as e:
         background_tasks.add_task(cleanup_task_dir, task_dir)
         logger.exception(f"Error Compress-PDF pada task {task_id}: {e}")

@@ -4,11 +4,21 @@ BASE_TEMP_DIR = os.path.realpath("/tmp/liminal_pdf")
 MAX_FILE_SIZE = 50 * 1024 * 1024  # 50 MB
 SUBPROCESS_TIMEOUT = 60  # 60 seconds
 DEFAULT_RATE_LIMIT = "20/minute"
+HEALTHCHECK_RATE_LIMIT = "60/minute"
 
-# Dynamic CORS Origins
+# Dynamic CORS Origins with Wildcard Rejection
 env_cors = os.getenv("CORS_ORIGINS")
 if env_cors:
-    ALLOWED_ORIGINS = [orig.strip() for orig in env_cors.split(",") if orig.strip()]
+    # Filter out wildcard '*' to prevent CORS security bypass
+    parsed_origins = [
+        orig.strip() for orig in env_cors.split(",")
+        if orig.strip() and orig.strip() != "*"
+    ]
+    ALLOWED_ORIGINS = parsed_origins if parsed_origins else [
+        "http://localhost:5173",
+        "http://localhost:3000",
+        "http://localhost:8000"
+    ]
 else:
     ALLOWED_ORIGINS = [
         "http://localhost:5173",
